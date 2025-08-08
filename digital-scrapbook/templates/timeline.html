@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Interactive Timeline</h1>
+<p class="subtitle">Click through the decades to explore milestones.</p>
+
+<div id="timeline" class="timeline"></div>
+
+<noscript>
+  <p>Please enable JavaScript to view the interactive timeline.</p>
+  <ul>
+    {% for ev in events %}
+      <li><strong>{{ ev.date }}</strong> — {{ ev.title }} — {{ ev.description }}</li>
+    {% endfor %}
+  </ul>
+</noscript>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.TIMELINE_EVENTS = {{ events | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/timeline.js') }}"></script>
+{% endblock %}

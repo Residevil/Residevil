@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Slideshow</h1>
+<p class="subtitle">Enjoy a curated selection of precious moments.</p>
+
+<div class="slideshow" id="slideshow">
+  {% for photo in photos %}
+    <figure class="slide{% if loop.first %} active{% endif %}">
+      <img src="{{ url_for('static', filename='media/photos/' ~ photo.src) }}" alt="{{ photo.caption or 'Photo' }}" />
+      <figcaption>
+        <div class="caption">{{ photo.caption }}</div>
+        {% if photo.date %}<div class="date">{{ photo.date }}</div>{% endif %}
+      </figcaption>
+    </figure>
+  {% endfor %}
+
+  {% if not photos %}
+    <p>No photos yet. Add image files to <code>static/media/photos</code> and entries to <code>data/photos.json</code>.</p>
+  {% endif %}
+
+  <div class="controls">
+    <button id="prev">Prev</button>
+    <button id="play">Play</button>
+    <button id="next">Next</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>
+{% endblock %}

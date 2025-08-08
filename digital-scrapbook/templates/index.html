@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <h1>Digital Memory Scrapbook</h1>
+  <p>Celebrating a beautiful journey through six decades of love, laughter, and milestones.</p>
+</section>
+
+<section class="cards">
+  <a class="card" href="{{ url_for('timeline') }}">
+    <h3>Interactive Timeline</h3>
+    <p>Explore life events with photos, dates, and stories.</p>
+  </a>
+  <a class="card" href="{{ url_for('slideshow') }}">
+    <h3>Slideshow</h3>
+    <p>Lean back and enjoy treasured photos with captions.</p>
+  </a>
+  <a class="card" href="{{ url_for('messages') }}">
+    <h3>Message Wall</h3>
+    <p>Leave your wishes and record a short audio message.</p>
+  </a>
+</section>
+
+<section class="howto">
+  <h2>Prepare Content</h2>
+  <ol>
+    <li>Place scanned photos in <code>static/media/photos</code>.</li>
+    <li>Describe them in <code>data/photos.json</code>.</li>
+    <li>Add life events to <code>data/timeline.json</code>.</li>
+    <li>Invite friends and family to the <a href="{{ url_for('messages') }}">Message Wall</a>.</li>
+  </ol>
+</section>
+{% endblock %}
